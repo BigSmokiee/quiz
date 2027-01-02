@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Primary Health Care Final Exam – 200 MCQ Quiz</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f3f8f7;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+    .option-btn {
+      transition: all 0.15s ease-in-out;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-teal-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Title & Subtitle -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-teal-700 to-emerald-600 flex items-center justify-center text-white shadow-md shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">Primary Health Care Final Exam</h1>
+            <p class="text-xs sm:text-sm text-slate-600 font-medium">Al-Diwaniyah Technical Institute — Nursing Technical Department • 200 MCQs</p>
+          </div>
+        </div>
+
+        <!-- Live Stats Bar -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5 bg-emerald-50 border border-emerald-300 rounded-xl px-3 py-1.5 text-xs sm:text-sm">
+            <span class="font-semibold text-emerald-900">Correct:</span>
+            <span id="stat-correct" class="font-extrabold text-emerald-700">0</span>
+          </div>
+          <div class="flex items-center gap-1.5 bg-rose-50 border border-rose-300 rounded-xl px-3 py-1.5 text-xs sm:text-sm">
+            <span class="font-semibold text-rose-900">Wrong:</span>
+            <span id="stat-wrong" class="font-extrabold text-rose-700">0</span>
+          </div>
+          <div class="flex items-center gap-1.5 bg-slate-100 border border-slate-300 rounded-xl px-3 py-1.5 text-xs sm:text-sm">
+            <span class="font-semibold text-slate-700">Answered:</span>
+            <span id="stat-answered" class="font-extrabold text-teal-800">0 / 200</span>
+          </div>
+          <div class="flex items-center gap-1.5 bg-teal-50 border border-teal-300 rounded-xl px-3 py-1.5 text-xs sm:text-sm">
+            <span class="font-semibold text-teal-900">Accuracy:</span>
+            <span id="stat-accuracy" class="font-extrabold text-teal-700">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-3 w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-teal-600 via-emerald-500 to-teal-500 transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-5 flex-1">
+
+    <!-- Controls Toolbar -->
+    <section class="bg-white rounded-2xl shadow-sm border border-teal-100 p-4 mb-5">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <!-- Topic Filter -->
+        <div class="md:col-span-4">
+          <label for="topic-filter" class="sr-only">Filter by Topic</label>
+          <select id="topic-filter" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600">
+            <option value="ALL">All Topics (200 Questions)</option>
+          </select>
+        </div>
+
+        <!-- Keyword Search -->
+        <div class="md:col-span-3 relative">
+          <label for="search-input" class="sr-only">Search Questions</label>
+          <input id="search-input" type="text" placeholder="Search questions & options..." class="w-full rounded-xl border border-slate-300 bg-slate-50 pl-9 pr-3 py-2.5 text-sm text-slate-800 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-600">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+          </svg>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="md:col-span-5 flex flex-wrap items-center justify-start md:justify-end gap-2">
+          <!-- Study / Exam Mode Toggle -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-300" role="group">
+            <button id="mode-study" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-teal-700 text-white shadow-sm">
+              Study Mode
+            </button>
+            <button id="mode-exam" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-700 hover:text-emerald-700">
+              Exam Mode
+            </button>
+          </div>
+
+          <button id="btn-review-wrong" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition">
+            Review Mistakes Only
+          </button>
+
+          <button id="btn-shuffle" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 border border-slate-300 hover:bg-slate-200 transition">
+            Shuffle
+          </button>
+
+          <button id="btn-grid-toggle" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-teal-50 text-teal-900 border border-teal-300 hover:bg-teal-100 transition">
+            Grid (1–200)
+          </button>
+
+          <button id="btn-reset" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-800 border border-rose-300 hover:bg-rose-100 transition">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode Banner & Submit Exam Button -->
+      <div class="mt-3 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <div id="mode-banner" class="text-teal-950 bg-teal-50 border border-teal-200 rounded-xl px-3 py-2 font-medium flex-1">
+          <strong>Study Mode:</strong> Instant green/red feedback and exact lecture explanation shown right after selecting an option.
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="filtered-count" class="font-bold text-slate-700 bg-slate-100 border border-slate-200 px-3 py-2 rounded-xl">Showing 200 questions</span>
+          <button id="btn-submit-exam" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white hover:bg-emerald-800 shadow-sm transition">
+            Submit Exam / View Results
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Range Tabs (1-20, 21-40, ...) -->
+    <section id="range-tabs" class="flex items-center gap-2 overflow-x-auto pb-2 mb-4 custom-scroll"></section>
+
+    <!-- Active Question Card -->
+    <section id="question-container" class="mb-5"></section>
+
+    <!-- Navigation Footer (Prev / Next) -->
+    <div class="flex items-center justify-between gap-3 bg-white rounded-2xl shadow-sm border border-teal-100 p-4">
+      <button id="btn-prev" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-800 border border-slate-300 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        Previous
+      </button>
+
+      <div class="text-center">
+        <span id="nav-indicator" class="text-sm font-extrabold text-slate-900">Question 1 of 200</span>
+      </div>
+
+      <button id="btn-next" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-teal-700 to-emerald-600 text-white hover:opacity-95 disabled:opacity-40 disabled:cursor-not-allowed shadow-sm transition">
+        Next
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Question Navigator Grid Modal -->
+  <div id="grid-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 bg-slate-50">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Question Navigator Grid (1–200)</h2>
+          <p class="text-xs text-slate-600">Click any question number to jump directly to it.</p>
+        </div>
+        <button id="btn-grid-close" type="button" class="p-2 rounded-xl text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <!-- Legend -->
+      <div class="px-5 py-2.5 bg-white border-b border-slate-200 flex flex-wrap gap-4 text-xs font-bold text-slate-700">
+        <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-emerald-600"></span> Correct</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-rose-600"></span> Wrong</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-blue-600"></span> Answered (Exam)</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-teal-700 ring-2 ring-teal-300"></span> Current</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-slate-200 border border-slate-400"></span> Unanswered</span>
+      </div>
+      <div id="grid-content" class="p-5 overflow-y-auto custom-scroll grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
+    </div>
+  </div>
+
+  <!-- Analytical Results Modal -->
+  <div id="results-modal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 bg-gradient-to-r from-teal-700 to-emerald-600 text-white">
+        <div>
+          <h2 class="text-xl font-extrabold">Exam Results & Topic Breakdown</h2>
+          <p id="res-grade" class="text-xs text-teal-100 font-semibold">Primary Health Care — 200 MCQs</p>
+        </div>
+        <button id="btn-results-close" type="button" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto custom-scroll space-y-6">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-slate-600 mb-1">Total Score</div>
+            <div id="res-score" class="text-2xl font-extrabold text-slate-900">0 / 200</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-emerald-800 mb-1">Correct</div>
+            <div id="res-correct" class="text-2xl font-extrabold text-emerald-700">0</div>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-rose-800 mb-1">Wrong</div>
+            <div id="res-wrong" class="text-2xl font-extrabold text-rose-700">0</div>
+          </div>
+          <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-teal-800 mb-1">Percentage</div>
+            <div id="res-percent" class="text-2xl font-extrabold text-teal-700">0%</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-900 mb-3">Accuracy Breakdown Across All 9 Topics:</h3>
+          <div id="res-topics-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-end gap-3">
+        <button id="btn-res-review-wrong" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-amber-600 text-white hover:bg-amber-700 transition">
+          Review Mistakes
+        </button>
+        <button id="btn-res-close-footer" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-200 text-slate-800 hover:bg-slate-300 transition">
+          Back to Quiz
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-rose-200 w-full max-w-md p-6">
+      <h3 class="text-lg font-extrabold text-slate-900 mb-2">Reset All Progress?</h3>
+      <p class="text-sm text-slate-700 mb-5">This will clear all saved answers and reset your score back to 0. Are you sure?</p>
+      <div class="flex items-center justify-end gap-3">
+        <button id="btn-reset-cancel" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-800 hover:bg-slate-200 transition">Cancel</button>
+        <button id="btn-reset-confirm" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 transition">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="py-5 text-center text-xs text-slate-500 font-medium">
+    Primary Health Care • Second Stage, First Semester • Al-Furat Al-Awsat Technical University
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 200 UNIQUE MCQs STRICTLY FROM THE 82-PAGE PRIMARY HEALTH CARE PDF
+    // =========================================================================
+    const originalQuestions = [
+      // -------------------- Topic 1: Intro & PHC (Q1–Q28) --------------------
+      { id: 1, topic: "Intro & PHC", q: 'Which term is defined by WHO (1948 constitution) as: "A state of complete physical, mental and social well-being and not merely the absence of disease or infirmity"?', options: ["Wellness", "Health", "Rehabilitation", "Community health"], answer: 1, explanation: "WHO 1948 defines Health as complete physical, mental, and social well-being, not merely the absence of disease or infirmity." },
+      { id: 2, topic: "Intro & PHC", q: "In addition to the WHO 1948 definition, how else is health described in Lecture 1?", options: ["A state of complete isolation", "A state of balance between illness and wellness", "The absence of hospital visits", "Total physical strength only"], answer: 1, explanation: "Lecture 1 also describes health as a state of balance between illness and wellness." },
+      { id: 3, topic: "Intro & PHC", q: "On the Illness-Wellness Continuum, which items are located on the LEFT side under the Treatment Paradigm?", options: ["Awareness, Education, Growth, High-Level Wellness", "Pre-Mature Death, Disability, Symptoms, Signs", "Neutral point only", "Immunization and Sanitation"], answer: 1, explanation: "The left side shows Pre-Mature Death, Disability, Symptoms, and Signs moving toward the Neutral point." },
+      { id: 4, topic: "Intro & PHC", q: 'What does the "Neutral point" at the center of the Illness-Wellness Continuum represent?', options: ["High-level wellness", "Pre-mature death", "No discernable illness or wellness", "Acute emergency"], answer: 2, explanation: "The center neutral point signifies no discernable illness or wellness." },
+      { id: 5, topic: "Intro & PHC", q: "On the Illness-Wellness Continuum, which progression appears on the RIGHT side moving toward High-Level Wellness?", options: ["Signs, Symptoms, Disability", "Awareness, Education, Growth", "Diagnosis, Treatment, Control", "Isolation, Recovery, Rehabilitation"], answer: 1, explanation: "Moving right from the neutral point leads through Awareness, Education, and Growth to High-Level Wellness." },
+      { id: 6, topic: "Intro & PHC", q: "Public health is typically divided into which three primary areas mentioned first in Lecture 1?", options: ["Epidemiology, biostatistics, and health services", "Surgery, pediatrics, and obstetrics", "Pharmacy, dentistry, and radiology", "Anatomy, physiology, and pathology"], answer: 0, explanation: "Public health is divided into epidemiology, biostatistics, and health services (plus environmental, social, behavioral, and occupational health)." },
+      { id: 7, topic: "Intro & PHC", q: 'Which term is defined as: "The practice of promoting and preventing the health of population using knowledge from nursing, social and public health science"?', options: ["Community health", "Public health nursing", "Primary health care", "Rehabilitation"], answer: 1, explanation: "That is the exact Lecture 1 definition of Public Health Nursing." },
+      { id: 8, topic: "Intro & PHC", q: 'Which term is defined as: "A group of people who share common interests, who interact with each other, or share common characteristics as family or groups"?', options: ["Community", "Hospital", "Health system", "Epidemiology"], answer: 0, explanation: "Community is defined as a group of people sharing common interests/characteristics who interact with each other." },
+      { id: 9, topic: "Intro & PHC", q: "Which four components make up a community according to Lecture 1?", options: ["Doctors, nurses, pharmacists, patients", "Individuals, groups, family, and community", "Schools, clinics, markets, homes", "Cities, towns, villages, districts"], answer: 1, explanation: "The slide states: Compose of community = individuals, groups, family, and community." },
+      { id: 10, topic: "Intro & PHC", q: 'Which term is defined as: "A field of practice that seeks to provide organizational structure, a broad set of resources, and the collaborative activities needed to accomplish the goal of an optimally healthy community"?', options: ["Community health", "Curative care", "School health", "Biostatistics"], answer: 0, explanation: "That is the exact definition of Community Health in Lecture 1." },
+      { id: 11, topic: "Intro & PHC", q: 'Which term is defined as: "Concerned with the delivery of comprehensive nursing care to individual, family, group and population as a whole to meet their needs and solve their problems through the application of nursing process to maintain wellness"?', options: ["Public health", "Community Health Nursing (CHN)", "Rehabilitation", "Family assessment"], answer: 1, explanation: "Community Health Nursing (CHN) delivers comprehensive care to individuals, families, groups, and populations via the nursing process." },
+      { id: 12, topic: "Intro & PHC", q: "What is the main focus of the Philosophy of Community Health Nursing (CHN)?", options: ["Curative rather than preventive", "Preventive rather than curative and rehabilitative", "Hospital-based surgery only", "Rehabilitation only"], answer: 1, explanation: "The philosophy of CHN emphasizes that care is preventive rather than curative and rehabilitative." },
+      { id: 13, topic: "Intro & PHC", q: 'Which term is defined as: "A treatment designed to facilitate the process of recovery from injury, illness, or disease to as normal a condition as possible"?', options: ["Prevention", "Curative", "Rehabilitation", "Screening"], answer: 2, explanation: "Rehabilitation facilitates recovery from injury, illness, or disease to as normal a condition as possible." },
+      { id: 14, topic: "Intro & PHC", q: 'Which term is defined as: "Able to cure illness (diagnosis + treatment by use of nursing care)"?', options: ["Prevention", "Rehabilitation", "Curative", "Primordial"], answer: 2, explanation: "Curative care is defined as diagnosis + treatment by use of nursing care to cure illness." },
+      { id: 15, topic: "Intro & PHC", q: 'Which term is defined as: "Activities and practices aimed at anticipating, avoiding, and removing possible causes to prevent a hazardous event from happening"?', options: ["Rehabilitation", "Prevention", "Curative", "Evaluation"], answer: 1, explanation: "Prevention anticipates, avoids, and removes possible causes before a hazardous event happens." },
+      { id: 16, topic: "Intro & PHC", q: "According to Lecture 1 slides, which level of prevention consists of presenting health education BEFORE illness occurs?", options: ["Primary prevention", "Secondary prevention", "Primordial prevention", "Tertiary prevention"], answer: 2, explanation: "Lecture 1 defines primordial prevention as presenting health education before illness occurs." },
+      { id: 17, topic: "Intro & PHC", q: "According to Lecture 1 slides, which level of prevention includes diagnosis + treatment + screening + control?", options: ["Primordial prevention", "Primary prevention", "Secondary prevention", "Tertiary prevention"], answer: 2, explanation: "Secondary prevention is listed as diagnosis + treatment + screening + control." },
+      { id: 18, topic: "Intro & PHC", q: "According to Lecture 1 slides, what single activity is listed in parentheses for Tertiary prevention?", options: ["Education", "Screening", "Isolation", "Immunization"], answer: 2, explanation: "Lecture 1 slides explicitly list 'tertiary prevention (isolation)'." },
+      { id: 19, topic: "Intro & PHC", q: "Which of the following is one of the 3 Aims of CHN Philosophy?", options: ["To limit care to wealthy citizens", "To prolong life through need-based, well-balanced comprehensive health care services", "To replace all hospitals", "To focus solely on laboratory research"], answer: 1, explanation: "The 3 aims are: prevent/control diseases & disabilities; promote health & efficiency; prolong life via comprehensive care." },
+      { id: 20, topic: "Intro & PHC", q: "In the Public Health vs. Community Health table, how does Public Health differ in scope from Community Health?", options: ["Public health involves the health of the whole nation; community health involves a specific community", "Public health only covers schools; community health covers hospitals", "Public health is paid; community health is free", "There is no difference"], answer: 0, explanation: "Public health involves the whole nation and protects everyone; community health involves a specific community." },
+      { id: 21, topic: "Intro & PHC", q: 'Which term is defined as: "The first level of contact with the health system to promote health, prevent illness, care for common illnesses, and manage ongoing health problems"?', options: ["Tertiary hospital care", "Primary Health Care (PHC)", "Biostatistics", "Epidemiology"], answer: 1, explanation: "Primary Health Care (PHC) is the first level of contact with the health system." },
+      { id: 22, topic: "Intro & PHC", q: "In the PHC acronym ELEMENTS, what does the FIRST letter 'E' stand for?", options: ["Essential drugs", "Education concerning prevailing health problems", "Expanded immunization", "Environmental noise"], answer: 1, explanation: "The first E stands for Education concerning prevailing health problems and methods of identifying, preventing, and controlling them." },
+      { id: 23, topic: "Intro & PHC", q: "In the PHC acronym ELEMENTS, what does the letter 'L' stand for?", options: ["Laboratory diagnosis", "Locally endemic disease prevention and control", "Long-term hospitalization", "Lifestyle counseling"], answer: 1, explanation: "L stands for Locally endemic disease prevention and control." },
+      { id: 24, topic: "Intro & PHC", q: "In the PHC acronym ELEMENTS, what does the SECOND letter 'E' stand for?", options: ["Expanded program of immunization against major infectious diseases", "Emergency surgery", "Education for adults", "Essential drugs arrangement"], answer: 0, explanation: "The second E stands for Expanded program of immunization against major infectious diseases." },
+      { id: 25, topic: "Intro & PHC", q: "In the PHC acronym ELEMENTS, what does the letter 'M' stand for?", options: ["Mental health clinics", "Maternal and child health care including family planning", "Medical imaging", "Malaria eradication only"], answer: 1, explanation: "M stands for Maternal and child health care including family planning." },
+      { id: 26, topic: "Intro & PHC", q: "In the PHC acronym ELEMENTS, what does the THIRD letter 'E' stand for (labeled 'Medications Availability' in the diagram)?", options: ["Emergency transport", "Essential drugs arrangement", "Epidemiology surveys", "Education centers"], answer: 1, explanation: "The third E stands for Essential drugs arrangement (Medications Availability)." },
+      { id: 27, topic: "Intro & PHC", q: "In the PHC acronym ELEMENTS, what does the letter 'N' stand for?", options: ["Nursing homes", "Nutritional food supplement, adequate supply of safe and basic nutrition", "National insurance", "Neonatal ICU"], answer: 1, explanation: "N stands for Nutritional food supplement, an adequate supply of safe and basic nutrition." },
+      { id: 28, topic: "Intro & PHC", q: "In the PHC acronym ELEMENTS, what do the letters 'T' and 'S' stand for respectively?", options: ["Teaching & Screening", "Treatment of communicable/non-communicable diseases & promotion of mental health; Safe water and sanitation", "Testing & Surgery", "Triage & Support"], answer: 1, explanation: "T = Treatment of communicable & non-communicable diseases and promotion of mental health; S = Safe water and sanitation." },
+
+      // -------------------- Topic 2: Family & Community Assessment (Q29–Q56) --------------------
+      { id: 29, topic: "Family & Community Assessment", q: 'Which term is defined as: "A group of two or more persons related by birth, marriage, or adoption and residing together"?', options: ["Community", "Family", "Focus group", "Subsystem"], answer: 1, explanation: "That is the exact definition of Family in Lecture 2." },
+      { id: 30, topic: "Family & Community Assessment", q: 'Which term is defined as: "A condition including the promotion and maintenance of physical, mental, spiritual and social health for family unit and for individual family members"?', options: ["Family health", "Public health", "Community assessment", "Windshield survey"], answer: 0, explanation: "Family health encompasses physical, mental, spiritual, and social health for the family unit and its members." },
+      { id: 31, topic: "Family & Community Assessment", q: 'Which term is defined as: "The process of providing for health care needs of families that are within the scope of nursing practice; concerned with family structure, development, functions and health services"?', options: ["School health nursing", "Family Health Care Nursing", "Epidemiology", "Curative care"], answer: 1, explanation: "That is the exact definition of Family Health Care Nursing." },
+      { id: 32, topic: "Family & Community Assessment", q: "Which type of family consists of a two-generation relationship of parents and children living together?", options: ["Extended family", "Blended family", "Nuclear family", "Single-parent family"], answer: 2, explanation: "A nuclear family consists of two generations: parents and children living together." },
+      { id: 33, topic: "Family & Community Assessment", q: "Which type of family is formed when parents bring unrelated children from a prior marriage into a new family?", options: ["Nuclear family", "Blended family", "Extended family", "Single-parent family"], answer: 1, explanation: "A blended family combines unrelated children from prior marriages." },
+      { id: 34, topic: "Family & Community Assessment", q: "Which type of family includes a nuclear family and their close relatives, such as grandparents, aunts, and uncles?", options: ["Single-parent family", "Extended family", "Blended family", "Nuclear family"], answer: 1, explanation: "An extended family includes grandparents, aunts, uncles, and other close relatives." },
+      { id: 35, topic: "Family & Community Assessment", q: "Which type of family consists of a lone parent and offspring living together as a family unit?", options: ["Extended family", "Nuclear family", "Single-parent family", "Blended family"], answer: 2, explanation: "A single-parent family is a lone parent living with offspring." },
+      { id: 36, topic: "Family & Community Assessment", q: "Which of the following is one of the 3 ways Community Health Nurses help families?", options: ["Removing barriers to needed services", "Charging extra fees", "Isolating family members", "Replacing family decision-making"], answer: 0, explanation: "CHN nurses: (1) provide direct care, (2) remove barriers to needed services, (3) improve family capacity to act on its own behalf." },
+      { id: 37, topic: "Family & Community Assessment", q: "In Family Health Assessment, which category includes family members' age, maturational level, physical health status, and genetic inheritance?", options: ["Psychological considerations", "Biophysical considerations", "Sociocultural considerations", "Behavioral considerations"], answer: 1, explanation: "Biophysical considerations cover age, maturational level, physical health status, and genetic inheritance." },
+      { id: 38, topic: "Family & Community Assessment", q: "Communication patterns, family relationships, emotional strengths, coping abilities, childrearing practices, and family goals belong to which Family Health Assessment category?", options: ["Biophysical considerations", "Psychological considerations", "Health system considerations", "Physical environmental considerations"], answer: 1, explanation: "All six items are listed under Psychological considerations." },
+      { id: 39, topic: "Family & Community Assessment", q: "Home environment, safety hazards, and neighborhood belong to which Family Health Assessment category?", options: ["Physical environmental considerations", "Behavioral considerations", "Sociocultural considerations", "Biophysical considerations"], answer: 0, explanation: "Home environment, safety hazards, and neighborhood are Physical environmental considerations." },
+      { id: 40, topic: "Family & Community Assessment", q: "Roles, culture, religion, employment and income, and education level belong to which Family Health Assessment category?", options: ["Psychological considerations", "Health system considerations", "Sociocultural considerations", "Behavioral considerations"], answer: 2, explanation: "Sociocultural considerations include roles, culture, religion, employment/income, and education level." },
+      { id: 41, topic: "Family & Community Assessment", q: "Consumption patterns, rest and sleep, exercise and leisure, and safety practices belong to which Family Health Assessment category?", options: ["Behavioral considerations", "Biophysical considerations", "Sociocultural considerations", "Physical environmental considerations"], answer: 0, explanation: "Those are listed under Behavioral considerations in the Family Health Assessment table." },
+      { id: 42, topic: "Family & Community Assessment", q: "Family response to illness, use of health care services, and health insurance status belong to which Family Health Assessment category?", options: ["Behavioral considerations", "Health system considerations", "Psychological considerations", "Biophysical considerations"], answer: 1, explanation: "Health system considerations cover family response to illness, use of health services, and insurance status." },
+      { id: 43, topic: "Family & Community Assessment", q: 'Which term is defined as: "The process by which data are compiled regarding a community\'s health status and resources and from which nursing diagnoses are derived"?', options: ["Community Assessment", "Family Health", "Health Education", "Triage"], answer: 0, explanation: "That is the exact definition of Community Assessment." },
+      { id: 44, topic: "Family & Community Assessment", q: "Which perspective of community health assessment focuses specifically on community health PROBLEMS?", options: ["Population assessment approach", "Need assessment approach", "Comprehensive assessment", "Secondary data approach"], answer: 1, explanation: "The Need assessment approach focuses on community health problems." },
+      { id: 45, topic: "Family & Community Assessment", q: "Which perspective of community health assessment provides an overall picture of community health status?", options: ["Need assessment approach", "Problem-oriented assessment", "Population assessment approach", "Subsystem assessment"], answer: 2, explanation: "The Population assessment approach provides an overall picture of community health status." },
+      { id: 46, topic: "Family & Community Assessment", q: "Which type of community health assessment is also called a Windshield Survey and involves studying data already available on a community?", options: ["Comprehensive assessment", "Familiarization assessment", "Problem-oriented assessment", "Community subsystem assessment"], answer: 1, explanation: "Familiarization or Windshield Survey involves studying data already available on a community." },
+      { id: 47, topic: "Family & Community Assessment", q: "Which type of community health assessment begins with a single problem and assesses the community in terms of that problem?", options: ["Problem-Oriented Assessment", "Comprehensive Assessment", "Familiarization Survey", "Focus Group"], answer: 0, explanation: "Problem-Oriented Assessment starts with a single problem." },
+      { id: 48, topic: "Family & Community Assessment", q: "If a nurse surveys churches and religious organizations to discover their roles in the community, which type of assessment is this?", options: ["Windshield survey", "Problem-oriented assessment", "Community Subsystem Assessment", "Comprehensive assessment"], answer: 2, explanation: "Community Subsystem Assessment focuses on a single dimension of community life, such as religious organizations." },
+      { id: 49, topic: "Family & Community Assessment", q: "Which type of community health assessment seeks to discover ALL relevant community health information starting with a review of existing studies and available data?", options: ["Comprehensive Assessment", "Subsystem Assessment", "Problem-Oriented Assessment", "Need Assessment"], answer: 0, explanation: "Comprehensive Assessment collects all relevant community health information." },
+      { id: 50, topic: "Family & Community Assessment", q: 'Which method of community assessment is defined as: "A series of questions used to collect data for analysis of a specific group or area"?', options: ["Focus group", "Surveys", "Town hall meeting", "Descriptive epidemiologic study"], answer: 1, explanation: "A survey uses a series of questions to collect data about a specific group or area." },
+      { id: 51, topic: "Family & Community Assessment", q: "Which method of community assessment examines the amount and distribution of a disease or health condition in a population?", options: ["Surveys", "Descriptive Epidemiologic Studies", "Community forums", "Focus groups"], answer: 1, explanation: "Descriptive Epidemiologic Studies examine the amount and distribution of disease in a population." },
+      { id: 52, topic: "Family & Community Assessment", q: "Community Forums (Town Hall Meetings) and Focus Groups are what type of assessment method designed to obtain community/grassroots opinions?", options: ["Quantitative laboratory method", "Qualitative assessment method", "Radiological method", "Surgical method"], answer: 1, explanation: "Both are qualitative assessment methods designed to obtain community or grassroots opinions." },
+      { id: 53, topic: "Family & Community Assessment", q: "Community members, formal leaders, and informal leaders who offer the most accurate insights represent which source of community data?", options: ["Secondary", "Primary", "International", "National"], answer: 1, explanation: "Primary sources include community members and formal/informal leaders." },
+      { id: 54, topic: "Family & Community Assessment", q: "Client records, vital statistics, census bureau data, reference books, and research reports are examples of which source of community data?", options: ["Primary sources", "Secondary sources", "International sources", "Informal sources"], answer: 1, explanation: "Records, vital statistics, census data, books, and research reports are Secondary sources." },
+      { id: 55, topic: "Family & Community Assessment", q: "Which organization and its SIX regional offices serve as an International source of community data?", options: ["CDC", "World Health Organization (WHO)", "UNESCO", "Red Crescent"], answer: 1, explanation: "WHO and its six regional offices are listed under International Sources." },
+      { id: 56, topic: "Family & Community Assessment", q: "What is the correct exact order of the 5 stages of Community Assessment?", options: ["Evaluation -> Implementation -> Plan -> Analyze -> Collect", "Data collection -> Analyze information -> Establish a work plan and schedule -> Implementation -> Evaluation", "Plan -> Collect -> Implement -> Evaluation -> Analyze", "Analyze -> Collect -> Evaluate -> Plan -> Implement"], answer: 1, explanation: "The 5 stages are: 1. Data collection, 2. Analyze information, 3. Establish a work plan and schedule, 4. Implementation, 5. Evaluation." },
+
+      // -------------------- Topic 3: Health Education (Q57–Q80) --------------------
+      { id: 57, topic: "Health Education", q: 'Which term is defined as: "The process by which individuals and groups of people learn to promote, maintain, and restore health"?', options: ["Health education", "Community assessment", "Family planning", "Immunization"], answer: 0, explanation: "Health education enables individuals and groups to promote, maintain, and restore health." },
+      { id: 58, topic: "Health Education", q: "Health education is described in Lecture 3 as the primary and dominant measure in what?", options: ["Curative surgery", "Health Promotion", "Disease isolation", "Drug manufacturing"], answer: 1, explanation: "Lecture 3 states: 'Health Education is the primary and dominant measure in Health Promotion.'" },
+      { id: 59, topic: "Health Education", q: "Which of the following is one of the 4 Objectives of Health Education?", options: ["To alter behavior that may lead to disease", "To increase hospital admission rates", "To restrict health knowledge to doctors", "To eliminate family responsibility"], answer: 0, explanation: "One objective is to alter behavior that may cause disease." },
+      { id: 60, topic: "Health Education", q: "What is the FIRST step in the Health Education process?", options: ["Select appropriate educational methods", "Identify educational needs", "Establish educational goals and objectives", "Develop effective health education programs"], answer: 1, explanation: "Step 1 of the process is Identify Educational Needs." },
+      { id: 61, topic: "Health Education", q: "Which barrier in communicating health education includes difficulty in hearing and expression?", options: ["Psychological barriers", "Physiological barriers", "Environmental barriers", "Cultural barriers"], answer: 1, explanation: "Difficulty in hearing and expression are Physiological barriers." },
+      { id: 62, topic: "Health Education", q: "Emotional disturbance, neurosis, and depression are examples of which barrier in health education?", options: ["Cultural barriers", "Environmental barriers", "Psychological barriers", "Physiological barriers"], answer: 2, explanation: "Emotional disturbance, neurosis, and depression are Psychological barriers." },
+      { id: 63, topic: "Health Education", q: "Noise and congestion are examples of which barrier in communicating health education?", options: ["Environmental barriers", "Physiological barriers", "Cultural barriers", "Psychological barriers"], answer: 0, explanation: "Noise and congestion are Environmental barriers." },
+      { id: 64, topic: "Health Education", q: "Level of knowledge, religion, and belief are examples of which barrier in communicating health education?", options: ["Psychological barriers", "Environmental barriers", "Cultural barriers", "Physiological barriers"], answer: 2, explanation: "Level of knowledge, religion, and belief are Cultural barriers." },
+      { id: 65, topic: "Health Education", q: "Which of the following lists ALL 5 settings for health education in Lecture 3?", options: ["Community, School, Health care, Business, College", "Home, Street, Mall, Clinic, Park", "Hospital, Factory, Mosque, Library, Gym", "Office, Lab, Pharmacy, Ward, Bus"], answer: 0, explanation: "The 5 settings listed are Community, School, Health care, Business, and College." },
+      { id: 66, topic: "Health Education", q: "Which of the following is NOT listed among the Methods of Health Education on pages 24–25?", options: ["Lecture and Seminar", "Flip chart and Posters", "Mass media, TV, and radio", "Blood transfusion"], answer: 3, explanation: "Blood transfusion is a medical treatment, not a health education method." },
+      { id: 67, topic: "Health Education", q: "Providing education at health fairs about diet, exercise, or environmental hazards is an example of which level of prevention in health education?", options: ["Primary prevention", "Secondary prevention", "Tertiary prevention", "Curative care"], answer: 0, explanation: "Education about diet, exercise, and environmental hazards is Primary prevention." },
+      { id: 68, topic: "Health Education", q: "Providing both education and health screenings for early diagnosis and treatment of diabetes and hypercholesterolemia to shorten disease duration and severity represents which level?", options: ["Primary prevention", "Secondary prevention", "Tertiary prevention", "Rehabilitation"], answer: 1, explanation: "Early diagnosis and screening for diabetes/hypercholesterolemia is Secondary prevention." },
+      { id: 69, topic: "Health Education", q: "Providing education in rehabilitation centers to teach individuals with amputation or paralysis ways to increase their functioning represents which level?", options: ["Primary prevention", "Secondary prevention", "Tertiary prevention", "Primordial prevention"], answer: 2, explanation: "Rehabilitation education after amputation or paralysis is Tertiary prevention." },
+      { id: 70, topic: "Health Education", q: "What are the 3 main levels/approaches at which health education is carried out?", options: ["Local, National, International", "Individual Approach, Group Approach, General/Mass Approach", "Primary, Secondary, Tertiary", "Written, Oral, Visual"], answer: 1, explanation: "The 3 main levels are Individual Approach, Group Approach, and General/Mass Approach." },
+      { id: 71, topic: "Health Education", q: "Which example is given for selecting a RELEVANT topic in Individual Health Education?", options: ["Teaching a mother coming for delivery about childbirth, not malaria eradication", "Teaching a diabetic patient about dental braces", "Teaching children about driving safety", "Teaching workers about pregnancy"], answer: 0, explanation: "A mother coming for delivery should be taught about childbirth, not malaria eradication." },
+      { id: 72, topic: "Health Education", q: "Personal contact, home visit, and personal letters are methods under which approach?", options: ["Mass approach", "Individual approach", "Didactic group method", "Socratic group method"], answer: 1, explanation: "Personal contact, home visit, and personal letters are Individual health education methods." },
+      { id: 73, topic: "Health Education", q: "In Group Health Education, what topic is paired with 'school children' in the lecture notes?", options: ["Baby care", "Oral hygiene", "Tuberculosis", "Industrial accidents"], answer: 1, explanation: "Mothers -> baby care; school children -> oral hygiene; TB patients -> tuberculosis; industrial workers -> accidents." },
+      { id: 74, topic: "Health Education", q: "In Group Health Education, what topic is paired with 'industrial workers'?", options: ["Oral hygiene", "Baby care", "Accidents", "Tuberculosis"], answer: 2, explanation: "Industrial workers are taught about accidents." },
+      { id: 75, topic: "Health Education", q: "Group teaching methods are classified into which two categories?", options: ["Active and passive", "One-way (didactic) and Two-way (Socratic)", "Internal and external", "Primary and secondary"], answer: 1, explanation: "Group teaching methods are divided into One-way (didactic) and Two-way (Socratic) methods." },
+      { id: 76, topic: "Health Education", q: "Which of the following is a One-way (didactic) method of group teaching?", options: ["Group discussion", "Role playing", "Lecture", "Workshop"], answer: 2, explanation: "One-way/didactic methods are Lecture, Films, Charts, Flannel graph, Exhibits, and Flashcards." },
+      { id: 77, topic: "Health Education", q: "Which of the following is a Two-way (Socratic) method of group teaching?", options: ["Flashcards", "Flannel graph", "Group discussion", "Exhibits"], answer: 2, explanation: "Two-way/Socratic methods are Group discussion, Panel discussion, Symposium, Workshop, Role playing, and Demonstration." },
+      { id: 78, topic: "Health Education", q: "Which of these is a complete list of One-way (didactic) methods?", options: ["Lecture, Films, Charts, Flannel graph, Exhibits, Flashcards", "Symposium, Workshop, Role playing, Demonstration", "Radio, TV, Magazines, Museums", "Home visit, Personal letter, Personal contact"], answer: 0, explanation: "Those are all 6 didactic (one-way) methods from page 30." },
+      { id: 79, topic: "Health Education", q: "Posters, health magazines, films, radio, television, health exhibitions, and health museums belong to which approach?", options: ["Individual approach", "Group approach", "General / Mass approach", "Socratic method"], answer: 2, explanation: "All of these are mass media tools for the General/Mass approach." },
+      { id: 80, topic: "Health Education", q: "How does the effectiveness of Mass Media compare to Individual or Group methods in changing human behaviors?", options: ["More effective than both", "Generally less effective in changing human behaviors", "Equally effective", "Effective only for children"], answer: 1, explanation: "Lecture 3 states: 'Mass media are generally less effective in changing human behaviors than individual or group methods.'" },
+
+      // -------------------- Topic 4: Maternal Care (Q81–Q112) --------------------
+      { id: 81, topic: "Maternal Care", q: 'Which term is defined as: "The health of women during pregnancy, childbirth, and the postpartum period, encompassing family planning, preconception, prenatal, and postnatal care"?', options: ["Child health", "Maternal Care", "Intranatal care", "School health"], answer: 1, explanation: "That is the exact definition of Maternal Care on page 33." },
+      { id: 82, topic: "Maternal Care", q: 'Which term refers to: "Promotive, preventive, curative, and rehabilitative health care for mothers and children, including family planning, school health, handicapped children, adolescence, and day care"?', options: ["Maternal and Child Health (MCH)", "Antenatal care", "Postnatal care", "Primary health care"], answer: 0, explanation: "That is the exact definition of Maternal and Child Health (MCH)." },
+      { id: 83, topic: "Maternal Care", q: 'Which term is defined as: "The time during which one or more offspring develops inside a woman"?', options: ["Postpartum", "Pregnancy (gestation)", "Confinement", "Menstruation"], answer: 1, explanation: "Pregnancy (also known as gestation) is the time during which offspring develop inside a woman." },
+      { id: 84, topic: "Maternal Care", q: "Pregnancy is divided into how many trimesters, and approximately how long does each last?", options: ["Two trimesters, 4.5 months each", "Three trimesters, approximately 3 months each", "Four trimesters, 2 months each", "Three trimesters, 4 months each"], answer: 1, explanation: "Pregnancy has three trimesters, each lasting approximately 3 months." },
+      { id: 85, topic: "Maternal Care", q: "During the first two trimesters of pregnancy (1st week to 28th week), how often should antenatal visits occur?", options: ["Every week", "Every two weeks", "Monthly", "Once total"], answer: 2, explanation: "Monthly visits during the first two trimesters (weeks 1 to 28)." },
+      { id: 86, topic: "Maternal Care", q: "From the 28th week to the 36th week of pregnancy, how often should antenatal visits occur?", options: ["Monthly", "Fortnightly (every 2 weeks)", "Weekly", "Daily"], answer: 1, explanation: "Fortnightly visits (every 2 weeks) are recommended from week 28 to week 36." },
+      { id: 87, topic: "Maternal Care", q: "After the 36th week of pregnancy until delivery (38th to 42nd week), how often should visits occur?", options: ["Monthly", "Fortnightly", "Weekly", "Every 3 days"], answer: 2, explanation: "Weekly visits are required after the 36th week until delivery." },
+      { id: 88, topic: "Maternal Care", q: "Which of the following is one of the Objectives of MCH care?", options: ["Increase neonatal mortality", "Reduce perinatal and neonatal mortality and morbidity", "Delay diagnosis of health problems", "Discourage family planning"], answer: 1, explanation: "Reducing perinatal and neonatal mortality and morbidity is the first listed objective of MCH care." },
+      { id: 89, topic: "Maternal Care", q: 'Which term is defined as: "The probability of dying or experiencing serious injury as a result of pregnancy or childbirth"?', options: ["Maternal risk", "Maternal morbidity", "Postpartum depression", "Multiple pregnancy"], answer: 0, explanation: "That is the exact definition of Maternal risk on page 37." },
+      { id: 90, topic: "Maternal Care", q: "Which maternal age range is considered a maternal risk factor?", options: ["20 to 30 years", "Less than 17 years and over 35 years", "18 to 25 years", "25 to 32 years"], answer: 1, explanation: "Mothers aged less than 17 years and over 35 years are at increased maternal risk." },
+      { id: 91, topic: "Maternal Care", q: "Which chronic diseases are listed as maternal risk factors?", options: ["Heart disease, kidney disease, or diabetes", "Common cold and flu", "Acne and myopia", "Allergies only"], answer: 0, explanation: "Mothers suffering from heart disease, kidney disease, or diabetes are high-risk." },
+      { id: 92, topic: "Maternal Care", q: "Which previous obstetric complications are listed as maternal risk factors?", options: ["Normal vaginal delivery", "Bleeding, fetal death, miscarriage, preeclampsia, cesarean section", "Morning sickness only", "Mild fatigue"], answer: 1, explanation: "Previous bleeding, fetal death, miscarriage, preeclampsia, and C-section are risk factors." },
+      { id: 93, topic: "Maternal Care", q: "Maternal health services are divided into which three phases?", options: ["Prenatal, neonatal, adolescent", "Antenatal, Intranatal, and Postnatal care services", "Primary, secondary, tertiary", "Emergency, chronic, dying"], answer: 1, explanation: "Maternal health services are divided into Antenatal, Intranatal, and Postnatal care." },
+      { id: 94, topic: "Maternal Care", q: 'Which term is defined as: "Care provided to the pregnant woman from conception and through the three trimesters of pregnancy"?', options: ["Intranatal care", "Postnatal care", "Antenatal care", "Child health care"], answer: 2, explanation: "Antenatal care is provided from conception through pregnancy." },
+      { id: 95, topic: "Maternal Care", q: "Within how many weeks of pregnancy must a pregnant woman be registered in antenatal care?", options: ["4 weeks", "8 weeks", "12 weeks", "20 weeks"], answer: 2, explanation: "The mother must be registered within 12 weeks of pregnancy." },
+      { id: 96, topic: "Maternal Care", q: "Which examinations are included during the FIRST contact in antenatal care?", options: ["Health history, physical exam, general medical exam, obstetrical exam, and lab exam", "Dental extraction only", "Chest X-ray only", "Vision test only"], answer: 0, explanation: "All five components are listed on pages 41–42." },
+      { id: 97, topic: "Maternal Care", q: "How many doses of Tetanus Toxoid should be given during pregnancy, and at which weeks?", options: ["1 dose at 8 weeks", "2 doses: 1st at 16–20 weeks, 2nd at 20–24 weeks", "3 doses: 1st at 10 weeks, 2nd at 20 weeks, 3rd at 30 weeks", "2 doses after delivery only"], answer: 1, explanation: "2 doses of tetanus toxoid: 1st dose at 16–20 weeks, 2nd dose at 20–24 weeks." },
+      { id: 98, topic: "Maternal Care", q: "What is the recommended dosage and duration for Iron and Folic Acid tablets during pregnancy?", options: ["1 tablet once a day for 30 days", "1 tablet twice a day for at least 100 days", "2 tablets three times a day for 50 days", "1 tablet weekly for 9 months"], answer: 1, explanation: "One tablet of iron and folic acid twice a day for at least 100 days." },
+      { id: 99, topic: "Maternal Care", q: "What is the dual purpose of Iron and Folic Acid supplementation in pregnancy?", options: ["Prevent diabetes & lower BP", "Prevent anemia in the mother & promote proper growth of the fetus", "Prevent malaria & induce labor", "Prevent jaundice & stop bleeding"], answer: 1, explanation: "It prevents maternal anemia and promotes proper fetal growth." },
+      { id: 100, topic: "Maternal Care", q: "Which topics should be covered in health education during pregnancy?", options: ["Diet, smoking/drinking, drugs, radiation, and personal hygiene", "Motorcycle safety only", "Occupational radiation only", "School phobia"], answer: 0, explanation: "Page 43 lists diet, smoking & drinking, drugs, radiation, and personal hygiene." },
+      { id: 101, topic: "Maternal Care", q: 'Which term is defined as: "Care provided to the pregnant woman through the labor stages, especially from the start of uterine contractions to delivery"?', options: ["Antenatal care", "Intranatal care", "Postnatal care", "Preconception care"], answer: 1, explanation: "Intranatal care covers the labor stages from uterine contractions to delivery." },
+      { id: 102, topic: "Maternal Care", q: "Which of the following is an objective of Intranatal care?", options: ["Provide thorough asepsis and prevent injury to baby and mother", "Delay labor as long as possible", "Avoid monitoring fetal heart sound", "Stop breastfeeding"], answer: 0, explanation: "Objectives include safe delivery, thorough asepsis, preventing injury/complications, and caring for the baby." },
+      { id: 103, topic: "Maternal Care", q: "Which serious complications must the nurse detect and manage early during intranatal care?", options: ["Acne and constipation", "Hemorrhage, eclampsia, prolonged/obstructed labor", "Dental caries and myopia", "Enuresis and scoliosis"], answer: 1, explanation: "Early detection/management of hemorrhage, eclampsia, and prolonged/obstructed labor is critical." },
+      { id: 104, topic: "Maternal Care", q: "For how many weeks after birth is Postnatal care considered essential?", options: ["1–2 weeks", "2–4 weeks", "6–8 weeks", "12–16 weeks"], answer: 2, explanation: "Postnatal care is essential for 6–8 weeks after the baby is born." },
+      { id: 105, topic: "Maternal Care", q: "Which three main things does the mother require during the 6–8 week postnatal period?", options: ["Rest, nutrition, and vaginal care", "Bed rest for 6 months only", "Fasting and exercise", "Isolation and antibiotics"], answer: 0, explanation: "The mother requires rest, nutrition, and vaginal care during the postnatal period." },
+      { id: 106, topic: "Maternal Care", q: "Which of the following is NOT listed among the 5 Common Postpartum Complications?", options: ["Perineal pain", "Hemorrhoids and constipation", "Mastitis and uterus infection", "Diabetes insipidus"], answer: 3, explanation: "The 5 listed are: perineal pain, hemorrhoids & constipation, mastitis, uterus infection, postpartum depression." },
+      { id: 107, topic: "Maternal Care", q: "In postnatal care of the MOTHER, which specific uterine observations must the nurse perform?", options: ["Involution of uterus and lochia", "Fetal heart sound", "Cervical smear only", "Mid-arm circumference"], answer: 0, explanation: "Nurses examine the breast, involution of the uterus, lochia, and perineum." },
+      { id: 108, topic: "Maternal Care", q: "In postnatal care of the NEWBORN, what should the nurse inspect the eyes for?", options: ["Visual acuity chart", "Watering of eyes or any discharge", "Color blindness", "Pupil dilation only"], answer: 1, explanation: "Newborn eyes are observed for watering or any discharge." },
+      { id: 109, topic: "Maternal Care", q: "In postnatal care of the NEWBORN, what should the nurse observe regarding the umbilical area?", options: ["Nothing unless bleeding occurs", "Observation of the cord stump", "Apply tight bandages", "Ignore until 6 months"], answer: 1, explanation: "Observation of the cord stump is required during newborn postnatal care." },
+      { id: 110, topic: "Maternal Care", q: "Problem-based MCH interventions are directed to address what?", options: ["Routine healthy pregnancies only", "Specific problems present in particular areas such as endemic diseases, poor access to care, or lack of provider skills", "Cosmetic concerns", "Hospital building costs"], answer: 1, explanation: "Page 52 states problem-based interventions address specific local problems like endemic diseases and poor access." },
+      { id: 111, topic: "Maternal Care", q: "Which age group of women is targeted for Iodine supplementation in problem-based MCH interventions?", options: ["10–15 years", "15–40 years", "40–60 years", "Under 5 years"], answer: 1, explanation: "Iodine supplementation is listed for women aged 15–40 years old." },
+      { id: 112, topic: "Maternal Care", q: "Which group receives Vitamin A supplementation as a problem-based MCH intervention?", options: ["Children and postpartum women", "Adult men only", "Elderly patients", "School teachers"], answer: 0, explanation: "Vitamin A supplementation is given for children and postpartum women." },
+
+      // -------------------- Topic 5: Child Health & Vaccines (Q113–Q134) --------------------
+      { id: 113, topic: "Child Health & Vaccines", q: 'Which term refers to: "The care of children from conception to birth till the age of five"?', options: ["School health", "Child health care", "Maternal care", "Adolescent care"], answer: 1, explanation: "Child health care spans from conception to birth until age five." },
+      { id: 114, topic: "Child Health & Vaccines", q: "Which of the following is one of the 5 Objectives of Child Health?", options: ["To educate the mother and family members to give proper care to their children", "To delay immunization until school age", "To replace breastfeeding with formula", "To avoid growth monitoring"], answer: 0, explanation: "Educating mother/family, adequate nourishment, immunization, growth monitoring, and early treatment are the 5 objectives." },
+      { id: 115, topic: "Child Health & Vaccines", q: "When should the FIRST breastfeeding begin?", options: ["24 hours after birth", "On the birth table", "After 3 days", "At 1 week of age"], answer: 1, explanation: "The first breastfeeding should begin on the birth table." },
+      { id: 116, topic: "Child Health & Vaccines", q: 'Which substance received during the first breastfeeding is considered the "first vaccine" that protects the baby from diseases?', options: ["Vitamin A", "Colostrum", "Iron", "Supplementary food"], answer: 1, explanation: "Colostrum is described as the first vaccine that protects the infant from diseases." },
+      { id: 117, topic: "Child Health & Vaccines", q: "Which four anthropometric measures are used to evaluate growth in children?", options: ["Height, weight, head circumference, and mid-arm circumference", "Weight, pulse, BP, and temperature", "Height, vision, hearing, and weight", "Chest size, foot length, weight, and height"], answer: 0, explanation: "The 4 measures are height, weight, head circumference, and mid-arm circumference." },
+      { id: 118, topic: "Child Health & Vaccines", q: "According to the Iraqi National Immunization Schedule, which vaccines are given at 0–1 week of age?", options: ["Penta + Rota 1 + OPV1", "BCG, OPV0, HBV1", "Measles + Vitamin A", "MMR1"], answer: 1, explanation: "0–1 week: BCG, OPV0, and HBV1 (within 24 hours after birth)." },
+      { id: 119, topic: "Child Health & Vaccines", q: "Within how many hours after birth should HBV1 be administered?", options: ["12 hours", "24 hours", "48 hours", "72 hours"], answer: 1, explanation: "HBV1 must be given within 24 hours after birth." },
+      { id: 120, topic: "Child Health & Vaccines", q: "Which vaccines are given at 2 months of age in the Iraqi National Immunization Schedule?", options: ["Tetra + Rota 2 + OPV2", "Penta (DPT1, HIB1, HBV2) + Rota Virus 1 + OPV1", "BCG + OPV0 + HBV1", "Measles + Vitamin A"], answer: 1, explanation: "At 2 months: Penta (DPT1, HIB1, HBV2) + Rota Virus 1 + OPV1." },
+      { id: 121, topic: "Child Health & Vaccines", q: "What is included in the Tetra vaccine given at 4 months of age?", options: ["DPT2 and HIB2", "DPT1, HIB1, HBV2", "Measles, Mumps, Rubella", "Tetanus and diphtheria only"], answer: 0, explanation: "At 4 months: Tetra (DPT2, HIB2) + Rota Virus 2 + OPV2." },
+      { id: 122, topic: "Child Health & Vaccines", q: "Which vaccines are given at 6 months of age?", options: ["Tetra + Rota 2 + OPV2", "Penta (DPT3, HIB3, HBV3) + Rota Virus 3 + OPV3", "MMR1", "Measles + Vitamin A"], answer: 1, explanation: "At 6 months: Penta (DPT3, HIB3, HBV3) + Rota Virus 3 + OPV3." },
+      { id: 123, topic: "Child Health & Vaccines", q: "Which vaccine and Vitamin A dose are given at 9 months of age?", options: ["MMR1 + Vitamin A 200,000 IU", "Measles + Vitamin A (100,000 IU)", "Measles + Vitamin A (200,000 IU)", "DPT + OPV"], answer: 1, explanation: "At 9 months: Measles + Vitamin A (100,000 IU)." },
+      { id: 124, topic: "Child Health & Vaccines", q: "What does MMR stand for, and at what age is MMR1 given?", options: ["Measles, Malaria, Rubella at 9 months", "Measles, Mumps, Rubella at 15 months", "Mumps, Meningitis, Rotavirus at 18 months", "Measles, Mumps, Rubella at 6 months"], answer: 1, explanation: "MMR1 (Measles, Mumps, Rubella) is given at 15 months." },
+      { id: 125, topic: "Child Health & Vaccines", q: "Which 1st booster vaccines and Vitamin A dose are given at 18 months of age?", options: ["Penta + OPV + Vitamin A 100,000 IU", "Tetra (DPT, HIB) + OPV + Vitamin A (200,000 IU)", "DPT + OPV + MMR2", "Td only"], answer: 1, explanation: "At 18 months (1st booster): Tetra (DPT, HIB) + OPV + Vitamin A (200,000 IU)." },
+      { id: 126, topic: "Child Health & Vaccines", q: "Which vaccines are given as the 2nd booster at school entry age (4–6 years)?", options: ["DPT + OPV + MMR2", "BCG + HBV1", "Penta + Rota 3", "Measles + Vitamin A"], answer: 0, explanation: "School entry (4–6 years): DPT + OPV (2nd booster) + MMR2." },
+      { id: 127, topic: "Child Health & Vaccines", q: "After age 6 years, which vaccine is given EVERY 10 YEARS?", options: ["MMR", "Td (full dose tetanus toxoid, reduced dose diphtheria toxoid)", "BCG", "OPV"], answer: 1, explanation: "Every 10 years after age 6: Td (full tetanus toxoid + reduced diphtheria toxoid)." },
+      { id: 128, topic: "Child Health & Vaccines", q: "How many total doses of Rota Virus vaccine are in the Iraqi National Immunization Schedule?", options: ["1 dose", "2 doses", "3 doses (at 2, 4, and 6 months)", "4 doses"], answer: 2, explanation: "Rota Virus is given in 3 doses: at 2, 4, and 6 months." },
+      { id: 129, topic: "Child Health & Vaccines", q: "Which Vitamin A dose is double the 9-month dose?", options: ["18-month dose of 200,000 IU", "6-month dose of 50,000 IU", "15-month dose of 150,000 IU", "Birth dose of 100,000 IU"], answer: 0, explanation: "9 months = 100,000 IU; 18 months = 200,000 IU." },
+      { id: 130, topic: "Child Health & Vaccines", q: "Besides breastfeeding, supplementary food, growth monitoring, and immunization, which 3 disease groups must the nurse control in child health?", options: ["Diarrheal diseases, acute respiratory infections, and communicable diseases", "Cancer, stroke, and arthritis", "Obesity, myopia, and acne", "Malaria only"], answer: 0, explanation: "Items 5, 6, and 7 on page 60 cover diarrheal diseases, ARIs, and communicable diseases." },
+      { id: 131, topic: "Child Health & Vaccines", q: "Which infectious diseases are specifically given as examples during the nursery stage?", options: ["Diphtheria and whooping cough", "Malaria and cholera", "HIV and hepatitis", "Tetanus only"], answer: 0, explanation: "Page 61 lists diphtheria and whooping cough as infectious diseases in nurseries." },
+      { id: 132, topic: "Child Health & Vaccines", q: "Which common diseases are specifically listed for children in the nursery stage?", options: ["Bronchitis and diarrhea", "Diabetes and hypertension", "Asthma and eczema", "Mumps only"], answer: 0, explanation: "Bronchitis and diarrhea are the two common diseases listed on page 61." },
+      { id: 133, topic: "Child Health & Vaccines", q: "Which accidents are children in nurseries exposed to according to the notes?", options: ["Car crashes only", "Falls, burns, and fractures", "Electrocution only", "Drowning only"], answer: 1, explanation: "Falls, burns, and fractures are the listed nursery accidents." },
+      { id: 134, topic: "Child Health & Vaccines", q: "Which oral problem is listed as one of the 6 special problems during the nursery stage?", options: ["Tonsillitis", "Dental diseases", "Speech delay", "Cleft palate"], answer: 1, explanation: "Dental diseases is problem #6 on page 61." },
+
+      // -------------------- Topic 6: Home Visit (Q135–Q152) --------------------
+      { id: 135, topic: "Home Visit", q: 'Which term is defined as: "Providing the services to family at their door step to maintain the health and to reduce the mortality and morbidity in family"?', options: ["School health", "Home Visit", "Clinic referral", "Windshield survey"], answer: 1, explanation: "That is the exact definition of Home Visit on page 64." },
+      { id: 136, topic: "Home Visit", q: "How many major types of home visits are listed in the lecture?", options: ["Two", "Three", "Four", "Five"], answer: 2, explanation: "The 4 major types are: Illness, Dying patient, Assessment, and Hospitalization follow-up home visits." },
+      { id: 137, topic: "Home Visit", q: "Emergency, acute illness, and chronic illness belong to which type of home visit?", options: ["Assessment home visits", "Illness home visits", "Dying patient home visits", "Hospitalization follow-up"], answer: 1, explanation: "Illness home visits cover emergency, acute, and chronic illness." },
+      { id: 138, topic: "Home Visit", q: "Terminal care, pronouncement of death, and grief support belong to which type of home visit?", options: ["Illness home visits", "Dying patient home visits", "Assessment home visits", "Follow-up home visits"], answer: 1, explanation: "Dying patient home visits include terminal care, pronouncement of death, and grief support." },
+      { id: 139, topic: "Home Visit", q: "Polypharmacy / multiple medical problems and excessive use of health care services are reasons for which type of home visit?", options: ["Assessment home visits", "Illness home visits", "Dying patient home visits", "Hospitalization follow-up"], answer: 0, explanation: "Assessment home visits evaluate polypharmacy, multiple problems, and excessive service use." },
+      { id: 140, topic: "Home Visit", q: "Parents with newborn infants and patients recovering from acute illness, injury, or surgery receive which type of home visit?", options: ["Dying patient home visits", "Hospitalization follow-up home visits", "Assessment home visits", "School visits"], answer: 1, explanation: "Hospitalization follow-up covers acute illness/injury/surgery and parents with newborn infants." },
+      { id: 141, topic: "Home Visit", q: "Which of the following is an ADVANTAGE of home visits?", options: ["No access to emergency equipment", "Costs less than hospital care, with better results especially for chronic problems", "Consumes a lot of time and energy", "Not safe for the nurse"], answer: 1, explanation: "Lower cost with better results for chronic problems is advantage #1." },
+      { id: 142, topic: "Home Visit", q: "How do home visits impact family involvement?", options: ["They isolate the family", "They facilitate family participation and enhance family focus", "They prevent family education", "They remove family responsibility"], answer: 1, explanation: "Home visits facilitate family participation and enhance family focus." },
+      { id: 143, topic: "Home Visit", q: "Which of the following is a DISADVANTAGE of home visits?", options: ["Lower cost", "Gaining more restraint", "No access to emergency equipment", "Access to family education"], answer: 2, explanation: "The 4 disadvantages are: no emergency equipment, nurse safety, consumes time & energy, and non-acceptance by family." },
+      { id: 144, topic: "Home Visit", q: "What safety concern is explicitly listed as a disadvantage of home visits?", options: ["Patient comfort", "Not safe to nurse (nurses' safety can be an issue)", "Hospital infection", "Low salary"], answer: 1, explanation: "Nurses' safety can be an issue during home visits." },
+      { id: 145, topic: "Home Visit", q: "What is the exact order of the 5 phases of the Home Visit Process?", options: ["Initiation -> Pre-visit -> Home phase -> Termination -> Post-visit", "Pre-visit -> Initiation -> Termination -> Home phase -> Post-visit", "Home phase -> Pre-visit -> Initiation -> Post-visit -> Termination", "Initiation -> Home phase -> Pre-visit -> Post-visit -> Termination"], answer: 0, explanation: "The 5 phases are: 1. Initiation, 2. Pre-visit, 3. Home phase, 4. Termination, 5. Post-visit." },
+      { id: 146, topic: "Home Visit", q: "During which phase of the home visit do you clarify the source of referral and purpose of the visit with the family?", options: ["Pre-visit phase", "Initiation phase", "Home phase", "Termination phase"], answer: 1, explanation: "Initiation phase clarifies referral source, purpose, and shares reasons with the family." },
+      { id: 147, topic: "Home Visit", q: "Reviewing referral and family records occurs during which phase of the home visit?", options: ["Initiation phase", "Pre-visit phase", "Termination phase", "Post-visit phase"], answer: 1, explanation: "Pre-visit phase involves reviewing referral and family records." },
+      { id: 148, topic: "Home Visit", q: "Introducing yourself and implementing nursing care take place during which phase?", options: ["Initiation phase", "Pre-visit phase", "Home phase", "Post-visit phase"], answer: 2, explanation: "The Home phase is where the nurse introduces self, identifies, and implements nursing care." },
+      { id: 149, topic: "Home Visit", q: "Reviewing the visit with the family and recording the visit occur during which phase?", options: ["Home phase", "Termination phase", "Pre-visit phase", "Post-visit phase"], answer: 1, explanation: "Termination phase includes reviewing the visit with the family and recording the visit." },
+      { id: 150, topic: "Home Visit", q: "Planning for the next visit occurs during which phase of the home visit process?", options: ["Termination phase", "Post-visit phase", "Initiation phase", "Home phase"], answer: 1, explanation: "The Post-visit phase is for planning the next visit." },
+      { id: 151, topic: "Home Visit", q: "Which evaluation tasks are specifically listed under the roles of the nurse during a home visit?", options: ["Vital signs, blood pressure, and DM (diabetes) measurement", "Performing major surgery", "Writing prescriptions independently", "Radiology interpretation"], answer: 0, explanation: "Evaluation tasks include vital signs, measurement of blood pressure, and DM." },
+      { id: 152, topic: "Home Visit", q: "What clinical example of a home visit is provided at the end of the lecture?", options: ["Blood transfusion", "Wound dressing after surgery", "Dental filling", "Vaccination campaign"], answer: 1, explanation: "Replacing a wound dressing at home after surgery is the featured example." },
+
+      // -------------------- Topic 7: Communication (Q153–Q170) --------------------
+      { id: 153, topic: "Communication", q: 'Which term is defined as: "The act or process of using words, sounds, signs, or behaviors to express or exchange information or to express your ideas, feelings, etc., to someone else"?', options: ["Education", "Communication", "Assessment", "Counseling"], answer: 1, explanation: "That is the exact definition of Communication on page 69." },
+      { id: 154, topic: "Communication", q: "What is the stated purpose of communication?", options: ["To confuse the listener", "To get your message across to others", "To memorize textbooks", "To avoid eye contact"], answer: 1, explanation: "Page 69 states: 'The purpose of communication is to get your message across to others.'" },
+      { id: 155, topic: "Communication", q: "What are the 3 elements of Basic Communication Flow?", options: ["Message, Sender, Receiver", "Encoding, Decoding, Noise", "Clarity, Feedback, Time", "Verbal, Written, Visual"], answer: 0, explanation: "The 3 basic elements are Message, Sender, and Receiver." },
+      { id: 156, topic: "Communication", q: "Spoken words and the use of speech describe which way of communication?", options: ["Non-verbal", "Verbal communication", "Written", "Visual"], answer: 1, explanation: "Verbal communication uses spoken words and speech." },
+      { id: 157, topic: "Communication", q: "Body language, facial expression, and eye contact without using words describe which way of communication?", options: ["Written communication", "Non-verbal communication", "Verbal communication", "Listening"], answer: 1, explanation: "Non-verbal communication expresses messages without words (body language, facial expression, eye contact)." },
+      { id: 158, topic: "Communication", q: "Email, posts, and text messages are examples of which way of communication?", options: ["Verbal", "Written communication", "Visual", "Non-verbal"], answer: 1, explanation: "Email, posts, and texts are Written communication." },
+      { id: 159, topic: "Communication", q: "Pictures, graphs, and videos are examples of which way of communication?", options: ["Verbal", "Listening", "Visual communication", "Written"], answer: 2, explanation: "Page 72 lists Visual Communication: Pictures, graphs, videos." },
+      { id: 160, topic: "Communication", q: "Which of the following lists ALL 6 Principles of Effective Communication?", options: ["Clarity, Objective, Understanding, Completeness, Time management, Feedback", "Noise, Distance, Time, Overload, Planning, Emotion", "Sender, Message, Receiver, Encoding, Decoding, Channel", "Verbal, Non-verbal, Written, Visual, Listening, Feedback"], answer: 0, explanation: "Page 70 lists: Clarity, Objective, Understanding, Completeness, Time management, Feedback." },
+      { id: 161, topic: "Communication", q: "In the Communication Process, which step begins when the sender decides to share the content of a message with someone?", options: ["Encoding", "Ideation (message)", "Transmission", "Decoding"], answer: 1, explanation: "Step 1 is Ideation (message)." },
+      { id: 162, topic: "Communication", q: "Which step involves putting meaning into symbolic forms such as speaking, writing, or nonverbal behavior?", options: ["Ideation", "Encoding", "Receiving", "Decoding"], answer: 1, explanation: "Step 2 is Encoding." },
+      { id: 163, topic: "Communication", q: "During which step must the communicator overcome interference such as garbled speech, long complex sentences, noise, and illegible handwriting?", options: ["Transmission of the message", "Ideation", "Decoding", "Feedback"], answer: 0, explanation: "Step 3 (Transmission) must overcome interference and distortion." },
+      { id: 164, topic: "Communication", q: "In which step are the receiver's senses of seeing and hearing activated?", options: ["Encoding", "Receiving", "Ideation", "Feedback"], answer: 1, explanation: "Step 4 is Receiving, activating seeing and hearing." },
+      { id: 165, topic: "Communication", q: "Which step occurs when the receiver defines words and interprets gestures during transmission of speech?", options: ["Encoding", "Decoding", "Transmission", "Ideation"], answer: 1, explanation: "Step 5 is Decoding of the message by the receiver." },
+      { id: 166, topic: "Communication", q: "Which is the FINAL step of the communication process that confirms the message has been received and accurately interpreted?", options: ["Transmission", "Response or feedback", "Encoding", "Ideation"], answer: 1, explanation: "Step 6 is Response or feedback." },
+      { id: 167, topic: "Communication", q: 'Which term is defined as: "Anything that prevents or disables communicators to deliver the right message to the right person at the right time, or a receiver to get the right message at the right time"?', options: ["Principles of communication", "Barriers of communication", "Encoding", "Visual communication"], answer: 1, explanation: "That is the exact definition of Barriers of Communication on page 71." },
+      { id: 168, topic: "Communication", q: "Which of the following is listed as a barrier of communication?", options: ["Clarity", "Feedback", "Information overload", "Understanding"], answer: 2, explanation: "Listed barriers include emotional/psychological, noise, lack of planning, information overload, lack of subject, time, and distance." },
+      { id: 169, topic: "Communication", q: "Which two barriers were added on page 72 under 'Barriers of Communication (continued)'?", options: ["Time and Distance", "Age and Gender", "Cost and Speed", "Language and Culture"], answer: 0, explanation: "Page 72 continues with #7 Time and #8 Distance." },
+      { id: 170, topic: "Communication", q: "Which skill is listed as item #4 under Ways of Communication?", options: ["Shouting", "Listening", "Ignoring", "Drawing"], answer: 1, explanation: "Way #4 on page 69 is Listening." },
+
+      // -------------------- Topic 8: School Health (Q171–Q186) --------------------
+      { id: 171, topic: "School Health", q: 'Which term is defined as: "An educational institution that provides learning services to school age children"?', options: ["Clinic", "School", "Nursery", "College"], answer: 1, explanation: "Exact definition of School on page 74." },
+      { id: 172, topic: "School Health", q: 'Which term is defined as: "The period of childhood following the preschool age"?', options: ["Infancy", "School age", "Neonatal period", "Adulthood"], answer: 1, explanation: "School age is the period of childhood following the preschool age." },
+      { id: 173, topic: "School Health", q: "What is the age range for 'Early school age'?", options: ["4–5 years", "6–7 years", "8–12 years", "13–18 years"], answer: 1, explanation: "Early school age = 6–7 years old." },
+      { id: 174, topic: "School Health", q: "What is the age range for 'School age'?", options: ["6–7 years", "8–12 years", "13–18 years", "5–10 years"], answer: 1, explanation: "School age = 8–12 years old." },
+      { id: 175, topic: "School Health", q: "What is the age range for 'Late school age (adolescence)'?", options: ["6–7 years", "8–12 years", "13–18 years", "18–21 years"], answer: 2, explanation: "Late school age (adolescence) = 13–18 years old." },
+      { id: 176, topic: "School Health", q: "Which of the following is one of the 5 Objectives of School Health?", options: ["Provision of a healthy environment (physical and psychological)", "Eliminating sports", "Delaying detection of deficiencies", "Restricting health awareness"], answer: 0, explanation: "Providing a healthy physical & psychological environment is objective #5." },
+      { id: 177, topic: "School Health", q: "How many members are listed in The School Health Team table on page 75?", options: ["5", "8", "13", "20"], answer: 2, explanation: "There are 13 members listed in the School Health Team table." },
+      { id: 178, topic: "School Health", q: "Who is listed as member #1 of the School Health Team?", options: ["Physicians", "Nurse", "Teachers", "Parents"], answer: 1, explanation: "Member #1 in the table is Nurse." },
+      { id: 179, topic: "School Health", q: "Which of the following is NOT listed among the 13 members of the School Health Team?", options: ["Speech Pathologist", "Athletic Directors", "Food Service Personnel", "Traffic Police Officer"], answer: 3, explanation: "Traffic Police Officer is not in the table." },
+      { id: 180, topic: "School Health", q: 'Which term is defined as: "A specialty in community health nursing concerned with delivering comprehensive nursing care to students, school staff and their families through the nursing process to promote health and prevent illness"?', options: ["Maternal care", "School Health Nursing", "Home visit nursing", "Biostatistics"], answer: 1, explanation: "Exact definition of School Health Nursing on page 76." },
+      { id: 181, topic: "School Health", q: "In the school setting, planning to meet identified health needs takes place at which TWO levels?", options: ["Primary and secondary", "Macro level planning and Micro level planning", "Individual and mass", "Local and national"], answer: 1, explanation: "Planning occurs at Macro level and Micro level." },
+      { id: 182, topic: "School Health", q: "What example of a Nursing Diagnosis in the school setting is given on page 77?", options: ["Risk for falls", "Need for drug abuse education due to high prevalence of drug abuse in the surrounding community", "Acute pain", "Impaired skin integrity"], answer: 1, explanation: "Page 77 explicitly gives the drug abuse education example." },
+      { id: 183, topic: "School Health", q: "Enuresis and encopresis are classified under which category of common school-age health problems?", options: ["Physical problems", "Behavior-related problems", "Social health problems", "Menstrual problems"], answer: 1, explanation: "Item #7 lists 'Other behavior related problems (enuresis, encopresis)'." },
+      { id: 184, topic: "School Health", q: "Kyphosis, lordosis, and scoliosis are classified under which category of school-age health problems?", options: ["Physical problems", "Learning difficulties", "Sexual activity problems", "Infectious diseases"], answer: 0, explanation: "Item #8 lists 'Physical problems (kyphosis, lordosis, or scoliosis)'." },
+      { id: 185, topic: "School Health", q: "Suicide and substance abuse are classified under which category of school-age health problems?", options: ["Menstrual problems", "Social health problems", "Behavior disturbances", "Accidents"], answer: 1, explanation: "Item #9 lists 'Social health problems (suicide or substance abuse)'." },
+      { id: 186, topic: "School Health", q: "Amenorrhea, dysmenorrhea, and pre-menstrual tension are listed under which category?", options: ["Physical problems", "Sexual activity problems", "Menstrual problems", "School phobia"], answer: 2, explanation: "Item #11 lists menstrual problems." },
+
+      // -------------------- Topic 9: School Health Programs (Q187–Q200) --------------------
+      { id: 187, topic: "School Health Programs", q: 'Which term is defined as: "All strategies, activities, and services offered by, in, or in association with schools that are designed to promote students\' physical, psychological and social development"?', options: ["School health program", "Home visit", "Primary health care", "Community forum"], answer: 0, explanation: "Exact definition of School Health Program on page 80." },
+      { id: 188, topic: "School Health Programs", q: "What are the 3 main components of a comprehensive school health program?", options: ["School health services, Training school health workers, and Research procedures in school health", "Nutrition, Sports, and Transport", "Doctors, Nurses, and Parents", "Primary, Secondary, and Tertiary"], answer: 0, explanation: "First: School health services; Second: Training school health workers; Third: Research procedures." },
+      { id: 189, topic: "School Health Programs", q: "School health services are subdivided into which 3 sub-components (A, B, C)?", options: ["Health care for students/staff, School health environment, and School health education", "Exams, Vaccines, and First aid", "Students, Parents, and Teachers", "Water, Food, and Buses"], answer: 0, explanation: "A: Health care for students & staff; B: School health environment; C: School health education." },
+      { id: 190, topic: "School Health Programs", q: "Which of the following is one of the 5 items under 'Health care for students and school staff' (A)?", options: ["Caring for disabled students", "School transportation", "Research procedures", "Health education for parents"], answer: 0, explanation: "Caring for disabled students is item #5 under A." },
+      { id: 191, topic: "School Health Programs", q: "Which of the following is NOT one of the 5 items under 'School health environment' (B)?", options: ["Natural environment", "Social environment", "School feeding and accident prevention", "Emergency procedures and first aid"], answer: 3, explanation: "Emergency procedures and first aid belong under A (Health care for students & staff)." },
+      { id: 192, topic: "School Health Programs", q: "School health education (C) is directed toward which three target groups?", options: ["Students, parents, and the school body", "Doctors, nurses, and dentists", "Infants, toddlers, and elderly", "Workers, farmers, and drivers"], answer: 0, explanation: "C covers health education for students, parents, and the school body." },
+      { id: 193, topic: "School Health Programs", q: "What is listed as the SECOND main component of school health programs?", options: ["School feeding", "Training school health workers", "Collecting blood samples", "Measuring weight"], answer: 1, explanation: "Second: Training school health workers." },
+      { id: 194, topic: "School Health Programs", q: "What is listed as the THIRD main component of school health programs?", options: ["School transportation", "Research procedures in school health", "Giving vaccines", "First aid"], answer: 1, explanation: "Third: Research procedures in school health." },
+      { id: 195, topic: "School Health Programs", q: "In the nursing role for school health programs, what is done with medical cases detected early among students?", options: ["Ignored until summer", "Referred to health institutions for medical examination and treatment", "Sent home permanently", "Treated with surgery at school"], answer: 1, explanation: "Early detection and referral to health institutions for examination and treatment." },
+      { id: 196, topic: "School Health Programs", q: "When assisting the doctor in periodic medical exams (weight, height, hearing, sight), where must the nurse record all results?", options: ["On the classroom blackboard", "In the student's health card", "In a newspaper", "Nowhere"], answer: 1, explanation: "All results must be recorded in the student's health card." },
+      { id: 197, topic: "School Health Programs", q: "Which three laboratory samples does the school nurse assist the health team in collecting from students?", options: ["Blood, urine, and stool samples", "Saliva, hair, and nails", "CSF, sputum, and sweat", "Tissue biopsy only"], answer: 0, explanation: "Collecting blood, urine, and stool samples (plus chest radiography)." },
+      { id: 198, topic: "School Health Programs", q: "Which imaging examination is also mentioned alongside laboratory samples in item #3 of the nursing role?", options: ["MRI of brain", "Chest radiography", "Pelvic ultrasound", "Dental X-ray"], answer: 1, explanation: "Item #3 explicitly mentions chest radiography." },
+      { id: 199, topic: "School Health Programs", q: "Which emergency care duties are listed in item #5 of the nursing role in school health programs?", options: ["Providing first aid, making bandages, and distributing treatment", "Performing CPR surgery", "Writing doctor prescriptions", "Driving the school bus"], answer: 0, explanation: "Item #5: providing first aid for emergencies, making bandages, and distributing treatment." },
+      { id: 200, topic: "School Health Programs", q: "Whom must the nurse inform after monitoring the school environment and finding negatives or unhealthy phenomena?", options: ["The school administration", "Local media", "Only the youngest students", "No one"], answer: 0, explanation: "Item #6: monitors school environment and informs the administration of negatives and unhealthy phenomena to avoid them." }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (localStorage: phc_final_quiz_200_v1)
+    // =========================================================================
+    const STORAGE_KEY = "phc_final_quiz_200_v1";
+
+    let state = {
+      questions: [...originalQuestions],
+      filteredQuestions: [...originalQuestions],
+      currentIndex: 0,
+      answers: {},
+      mode: "study",
+      topic: "ALL",
+      search: "",
+      reviewWrongOnly: false
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && saved.answers && typeof saved.answers === "object") {
+        state.answers = saved.answers;
+      }
+      if (saved && (saved.mode === "study" || saved.mode === "exam")) {
+        state.mode = saved.mode;
+      }
+    } catch (e) {
+      // Ignore storage errors
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          answers: state.answers,
+          mode: state.mode
+        }));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    // =========================================================================
+    // DOM REFERENCES
+    // =========================================================================
+    const topicFilterEl = document.getElementById("topic-filter");
+    const searchInputEl = document.getElementById("search-input");
+    const modeStudyBtn = document.getElementById("mode-study");
+    const modeExamBtn = document.getElementById("mode-exam");
+    const modeBanner = document.getElementById("mode-banner");
+    const filteredCountEl = document.getElementById("filtered-count");
+    const btnReviewWrong = document.getElementById("btn-review-wrong");
+    const btnShuffle = document.getElementById("btn-shuffle");
+    const btnGridToggle = document.getElementById("btn-grid-toggle");
+    const btnReset = document.getElementById("btn-reset");
+    const btnSubmitExam = document.getElementById("btn-submit-exam");
+    const rangeTabsEl = document.getElementById("range-tabs");
+    const questionContainer = document.getElementById("question-container");
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const navIndicator = document.getElementById("nav-indicator");
+
+    const statCorrect = document.getElementById("stat-correct");
+    const statWrong = document.getElementById("stat-wrong");
+    const statAnswered = document.getElementById("stat-answered");
+    const statAccuracy = document.getElementById("stat-accuracy");
+    const progressBar = document.getElementById("progress-bar");
+
+    const gridModal = document.getElementById("grid-modal");
+    const gridContent = document.getElementById("grid-content");
+    const btnGridClose = document.getElementById("btn-grid-close");
+
+    const resultsModal = document.getElementById("results-modal");
+    const btnResultsClose = document.getElementById("btn-results-close");
+    const btnResCloseFooter = document.getElementById("btn-res-close-footer");
+    const btnResReviewWrong = document.getElementById("btn-res-review-wrong");
+    const resGrade = document.getElementById("res-grade");
+    const resScore = document.getElementById("res-score");
+    const resCorrect = document.getElementById("res-correct");
+    const resWrong = document.getElementById("res-wrong");
+    const resPercent = document.getElementById("res-percent");
+    const resTopicsList = document.getElementById("res-topics-list");
+
+    const resetModal = document.getElementById("reset-modal");
+    const btnResetCancel = document.getElementById("btn-reset-cancel");
+    const btnResetConfirm = document.getElementById("btn-reset-confirm");
+
+    // =========================================================================
+    // INITIALIZE TOPICS
+    // =========================================================================
+    function initTopics() {
+      const topics = [...new Set(originalQuestions.map(q => q.topic))];
+      topics.forEach(t => {
+        const count = originalQuestions.filter(q => q.topic === t).length;
+        const opt = document.createElement("option");
+        opt.value = t;
+        opt.textContent = `${t} (${count})`;
+        topicFilterEl.appendChild(opt);
+      });
+    }
+
+    // =========================================================================
+    // FILTERS & SEARCH
+    // =========================================================================
+    function applyFilters() {
+      const s = state.search.trim().toLowerCase();
+      state.filteredQuestions = state.questions.filter(q => {
+        const matchTopic = state.topic === "ALL" || q.topic === state.topic;
+        const matchSearch = !s ||
+          q.q.toLowerCase().includes(s) ||
+          q.topic.toLowerCase().includes(s) ||
+          q.options.some(o => o.toLowerCase().includes(s)) ||
+          q.explanation.toLowerCase().includes(s);
+        const matchWrong = !state.reviewWrongOnly ||
+          (state.answers[q.id] !== undefined && state.answers[q.id] !== q.answer);
+        return matchTopic && matchSearch && matchWrong;
+      });
+      state.currentIndex = 0;
+      renderAll();
+    }
+
+    // =========================================================================
+    // STATS
+    // =========================================================================
+    function computeStats() {
+      const total = originalQuestions.length;
+      const ids = Object.keys(state.answers);
+      let correct = 0;
+      let wrong = 0;
+      ids.forEach(id => {
+        const q = originalQuestions.find(item => item.id === Number(id));
+        if (q) {
+          if (state.answers[id] === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      const answered = ids.length;
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      const progressPct = Math.round((answered / total) * 100);
+      return { total, answered, correct, wrong, accuracy, progressPct };
+    }
+
+    function renderStats() {
+      const st = computeStats();
+      statCorrect.textContent = st.correct;
+      statWrong.textContent = st.wrong;
+      statAnswered.textContent = `${st.answered} / ${st.total}`;
+      statAccuracy.textContent = `${st.accuracy}%`;
+      progressBar.style.width = `${st.progressPct}%`;
+    }
+
+    // =========================================================================
+    // RANGE TABS (1-20, 21-40, ...)
+    // =========================================================================
+    function renderRangeTabs() {
+      rangeTabsEl.innerHTML = "";
+      const total = state.filteredQuestions.length;
+      if (total <= 20) return;
+      const step = 20;
+      for (let start = 0; start < total; start += step) {
+        const end = Math.min(start + step, total);
+        const active = state.currentIndex >= start && state.currentIndex < end;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition border ${
+          active
+            ? "bg-teal-700 text-white border-teal-700 shadow-sm"
+            : "bg-white text-slate-700 border-slate-300 hover:border-teal-500 hover:text-teal-800"
+        }`;
+        btn.textContent = `${start + 1}–${end}`;
+        btn.addEventListener("click", () => {
+          state.currentIndex = start;
+          renderAll();
+        });
+        rangeTabsEl.appendChild(btn);
+      }
+    }
+
+    // =========================================================================
+    // RENDER QUESTION
+    // =========================================================================
+    function renderQuestion() {
+      const total = state.filteredQuestions.length;
+      filteredCountEl.textContent = `Showing ${total} question${total === 1 ? "" : "s"}`;
+
+      if (total === 0) {
+        questionContainer.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+            <p class="text-lg font-extrabold text-slate-800 mb-1">No matching questions found</p>
+            <p class="text-sm text-slate-600">
+              ${state.reviewWrongOnly ? "You currently have no wrong answers to review." : "Try clearing your search or selecting All Topics."}
+            </p>
+          </div>
+        `;
+        navIndicator.textContent = "0 of 0";
+        btnPrev.disabled = true;
+        btnNext.disabled = true;
+        return;
+      }
+
+      const q = state.filteredQuestions[state.currentIndex];
+      const userAnswer = state.answers[q.id];
+      const isAnswered = userAnswer !== undefined;
+      const showFeedback = state.mode === "study" && isAnswered;
+      const letters = ["A", "B", "C", "D"];
+
+      navIndicator.textContent = `Question ${state.currentIndex + 1} of ${total}`;
+      btnPrev.disabled = state.currentIndex === 0;
+      btnNext.disabled = state.currentIndex === total - 1;
+
+      const optionsHtml = q.options.map((opt, idx) => {
+        let cls = "option-btn w-full text-left flex items-start gap-3 p-4 rounded-xl border-2 text-sm sm:text-base font-semibold ";
+        let badge = "w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ";
+
+        if (state.mode === "exam") {
+          if (isAnswered && idx === userAnswer) {
+            cls += "border-blue-600 bg-blue-50 text-blue-950 cursor-pointer";
+            badge += "bg-blue-700 text-white";
+          } else {
+            cls += "border-slate-300 bg-white hover:border-teal-500 hover:bg-teal-50/40 text-slate-900 cursor-pointer";
+            badge += "bg-slate-200 text-slate-800";
+          }
+        } else {
+          if (!showFeedback) {
+            cls += "border-slate-300 bg-white hover:border-teal-600 hover:bg-teal-50/40 text-slate-900 cursor-pointer";
+            badge += "bg-slate-200 text-slate-800";
+          } else if (idx === q.answer) {
+            cls += "border-emerald-600 bg-emerald-50 text-emerald-950";
+            badge += "bg-emerald-600 text-white";
+          } else if (idx === userAnswer && userAnswer !== q.answer) {
+            cls += "border-rose-600 bg-rose-50 text-rose-950";
+            badge += "bg-rose-600 text-white";
+          } else {
+            cls += "border-slate-200 bg-slate-50 text-slate-600";
+            badge += "bg-slate-200 text-slate-600";
+          }
+        }
+
+        let tag = "";
+        if (showFeedback) {
+          if (idx === q.answer) tag = `<span class="text-emerald-700 font-extrabold text-xs self-center shrink-0">✓ Correct</span>`;
+          else if (idx === userAnswer && userAnswer !== q.answer) tag = `<span class="text-rose-700 font-extrabold text-xs self-center shrink-0">✗ Your Choice</span>`;
+        } else if (state.mode === "exam" && isAnswered && idx === userAnswer) {
+          tag = `<span class="text-blue-700 font-extrabold text-xs self-center shrink-0">✓ Selected</span>`;
+        }
+
+        return `
+          <button type="button" data-idx="${idx}" class="${cls}" ${showFeedback ? "disabled" : ""}>
+            <span class="${badge}">${letters[idx]}</span>
+            <span class="flex-1 leading-relaxed">${opt}</span>
+            ${tag}
+          </button>
+        `;
+      }).join("");
+
+      const explanationHtml = showFeedback ? `
+        <div class="mt-5 p-4 rounded-xl border-2 ${userAnswer === q.answer ? "bg-emerald-50 border-emerald-300 text-emerald-950" : "bg-rose-50 border-rose-300 text-rose-950"}">
+          <div class="text-xs font-extrabold uppercase tracking-wider mb-1">
+            ${userAnswer === q.answer ? "Correct!" : `Incorrect • Correct Answer: ${letters[q.answer]}`}
+          </div>
+          <p class="text-sm font-medium leading-relaxed">${q.explanation}</p>
+        </div>
+      ` : "";
+
+      questionContainer.innerHTML = `
+        <article class="bg-white rounded-2xl shadow-sm border border-teal-100 p-5 sm:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-teal-100 text-teal-900 border border-teal-200">
+              Question #${q.id}
+            </span>
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-900 border border-emerald-200">
+              ${q.topic}
+            </span>
+          </div>
+
+          <h2 class="text-base sm:text-xl font-extrabold text-slate-900 leading-snug mb-6">
+            ${q.q}
+          </h2>
+
+          <div class="space-y-3" id="options-list">
+            ${optionsHtml}
+          </div>
+
+          ${explanationHtml}
+        </article>
+      `;
+
+      if (!showFeedback) {
+        questionContainer.querySelectorAll("#options-list button").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-idx"));
+            state.answers[q.id] = idx;
+            saveState();
+            renderAll();
+          });
+        });
+      }
+    }
+
+    // =========================================================================
+    // GRID NAVIGATOR
+    // =========================================================================
+    function renderGrid() {
+      gridContent.innerHTML = "";
+      state.filteredQuestions.forEach((q, idx) => {
+        const userAns = state.answers[q.id];
+        const isCurrent = idx === state.currentIndex;
+        let cls = "h-10 rounded-xl text-xs font-extrabold transition flex items-center justify-center border ";
+
+        if (isCurrent) {
+          cls += "bg-teal-700 text-white border-teal-800 ring-2 ring-teal-300";
+        } else if (userAns !== undefined) {
+          if (state.mode === "exam") {
+            cls += "bg-blue-600 text-white border-blue-700 hover:bg-blue-700";
+          } else {
+            cls += userAns === q.answer
+              ? "bg-emerald-600 text-white border-emerald-700 hover:bg-emerald-700"
+              : "bg-rose-600 text-white border-rose-700 hover:bg-rose-700";
+          }
+        } else {
+          cls += "bg-slate-100 text-slate-800 border-slate-300 hover:bg-teal-50 hover:border-teal-400";
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = cls;
+        btn.textContent = idx + 1;
+        btn.title = `Q#${q.id}: ${q.topic}`;
+        btn.addEventListener("click", () => {
+          state.currentIndex = idx;
+          gridModal.classList.add("hidden");
+          renderAll();
+        });
+        gridContent.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // MODE UI
+    // =========================================================================
+    function renderMode() {
+      if (state.mode === "study") {
+        modeStudyBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-teal-700 text-white shadow-sm";
+        modeExamBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-700 hover:text-emerald-700";
+        modeBanner.innerHTML = "<strong>Study Mode:</strong> Instant green/red feedback and exact lecture explanation shown right after selecting an option.";
+        modeBanner.className = "text-teal-950 bg-teal-50 border border-teal-200 rounded-xl px-3 py-2 font-medium flex-1";
+      } else {
+        modeExamBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-emerald-700 text-white shadow-sm";
+        modeStudyBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-700 hover:text-teal-700";
+        modeBanner.innerHTML = "<strong>Exam Mode:</strong> Answers are recorded silently. Click <strong>Submit Exam / View Results</strong> when finished.";
+        modeBanner.className = "text-emerald-950 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 font-medium flex-1";
+      }
+
+      if (state.reviewWrongOnly) {
+        btnReviewWrong.className = "px-3 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white border border-amber-700 shadow-sm transition";
+        btnReviewWrong.textContent = "Show All Questions";
+      } else {
+        btnReviewWrong.className = "px-3 py-2 rounded-xl text-xs font-bold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition";
+        btnReviewWrong.textContent = "Review Mistakes Only";
+      }
+    }
+
+    // =========================================================================
+    // RESULTS MODAL
+    // =========================================================================
+    function showResultsModal() {
+      const st = computeStats();
+      const overallPct = Math.round((st.correct / st.total) * 100);
+      let gradeMsg = "Keep practicing!";
+      if (overallPct >= 90) gradeMsg = "Grade: Excellent (A+)";
+      else if (overallPct >= 80) gradeMsg = "Grade: Very Good (A)";
+      else if (overallPct >= 70) gradeMsg = "Grade: Good (B)";
+      else if (overallPct >= 50) gradeMsg = "Grade: Pass (C)";
+
+      resGrade.textContent = `Primary Health Care — ${gradeMsg}`;
+      resScore.textContent = `${st.correct} / ${st.total}`;
+      resCorrect.textContent = st.correct;
+      resWrong.textContent = st.wrong;
+      resPercent.textContent = `${overallPct}%`;
+
+      const topics = [...new Set(originalQuestions.map(q => q.topic))];
+      resTopicsList.innerHTML = topics.map(t => {
+        const qs = originalQuestions.filter(q => q.topic === t);
+        const corr = qs.filter(q => state.answers[q.id] === q.answer).length;
+        const wrng = qs.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.answer).length;
+        const pct = Math.round((corr / qs.length) * 100);
+        const barColor = pct >= 80 ? "bg-emerald-600" : pct >= 50 ? "bg-teal-600" : "bg-rose-600";
+
+        return `
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-900 mb-1.5">
+              <span>${t}</span>
+              <span class="text-slate-700">${corr} / ${qs.length} (${pct}%) • Wrong: ${wrng}</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      resultsModal.classList.remove("hidden");
+    }
+
+    function renderAll() {
+      renderStats();
+      renderMode();
+      renderRangeTabs();
+      renderQuestion();
+      if (!gridModal.classList.contains("hidden")) {
+        renderGrid();
+      }
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    topicFilterEl.addEventListener("change", (e) => {
+      state.topic = e.target.value;
+      applyFilters();
+    });
+
+    searchInputEl.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      applyFilters();
+    });
+
+    modeStudyBtn.addEventListener("click", () => {
+      state.mode = "study";
+      saveState();
+      renderAll();
+    });
+
+    modeExamBtn.addEventListener("click", () => {
+      state.mode = "exam";
+      saveState();
+      renderAll();
+    });
+
+    btnReviewWrong.addEventListener("click", () => {
+      state.reviewWrongOnly = !state.reviewWrongOnly;
+      applyFilters();
+    });
+
+    btnShuffle.addEventListener("click", () => {
+      for (let i = state.questions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.questions[i], state.questions[j]] = [state.questions[j], state.questions[i]];
+      }
+      applyFilters();
+    });
+
+    btnSubmitExam.addEventListener("click", () => showResultsModal());
+    btnResultsClose.addEventListener("click", () => resultsModal.classList.add("hidden"));
+    btnResCloseFooter.addEventListener("click", () => resultsModal.classList.add("hidden"));
+    resultsModal.addEventListener("click", (e) => {
+      if (e.target === resultsModal) resultsModal.classList.add("hidden");
+    });
+
+    btnResReviewWrong.addEventListener("click", () => {
+      resultsModal.classList.add("hidden");
+      state.mode = "study";
+      state.reviewWrongOnly = true;
+      saveState();
+      applyFilters();
+    });
+
+    btnPrev.addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderAll();
+      }
+    });
+
+    btnNext.addEventListener("click", () => {
+      if (state.currentIndex < state.filteredQuestions.length - 1) {
+        state.currentIndex++;
+        renderAll();
+      }
+    });
+
+    btnGridToggle.addEventListener("click", () => {
+      gridModal.classList.remove("hidden");
+      renderGrid();
+    });
+    btnGridClose.addEventListener("click", () => gridModal.classList.add("hidden"));
+    gridModal.addEventListener("click", (e) => {
+      if (e.target === gridModal) gridModal.classList.add("hidden");
+    });
+
+    btnReset.addEventListener("click", () => resetModal.classList.remove("hidden"));
+    btnResetCancel.addEventListener("click", () => resetModal.classList.add("hidden"));
+    btnResetConfirm.addEventListener("click", () => {
+      state.answers = {};
+      state.questions = [...originalQuestions];
+      state.topic = "ALL";
+      state.search = "";
+      state.reviewWrongOnly = false;
+      topicFilterEl.value = "ALL";
+      searchInputEl.value = "";
+      saveState();
+      resetModal.classList.add("hidden");
+      applyFilters();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (document.activeElement === searchInputEl) return;
+      if (e.key === "ArrowLeft" && state.currentIndex > 0) {
+        state.currentIndex--;
+        renderAll();
+      } else if (e.key === "ArrowRight" && state.currentIndex < state.filteredQuestions.length - 1) {
+        state.currentIndex++;
+        renderAll();
+      }
+    });
+
+    initTopics();
+    renderAll();
+  </script>
+</body>
+</html>
